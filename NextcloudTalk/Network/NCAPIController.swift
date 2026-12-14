@@ -3511,7 +3511,7 @@ class NCAPIController: NSObject, NKCommonDelegate {
     internal func getProfileImagePath(forAccount account: TalkAccount, withStyle style: UIUserInterfaceStyle) -> String? {
         let fileManager = FileManager.default
 
-        guard let documentsPath = fileManager.containerURL(forSecurityApplicationGroupIdentifier: groupIdentifier)?.path,
+        guard let documentsPath = fileManager.urls(for: .libraryDirectory, in: .userDomainMask).first?.path,
               let accountHost = URL(string: account.server)?.host()
         else { return nil }
 

@@ -35,14 +35,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, PKPushRegistryDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         NCNetworkReachability.shared.startMonitoring()
 
-        NCNotificationController.sharedInstance().requestAuthorization()
-
-        application.registerForRemoteNotifications()
-
-        let pushRegistry = PKPushRegistry(queue: .main)
-        pushRegistry.delegate = self
-        pushRegistry.desiredPushTypes = [.voIP]
-        self.pushRegistry = pushRegistry
+        // Personal signing does not include the Nextcloud push or VoIP entitlements.
 
         WebRTCCommon.shared.dispatch {
             NSLog("Configure Audio Session")
@@ -156,7 +149,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, PKPushRegistryDelegate {
             return false
         }
         let scheme = urlComponents.scheme
-        if scheme == "nextcloudtalk" {
+        if scheme == "suntejarattalkplus" {
             let action = urlComponents.host
             if action == "open-conversation" {
                 NCUserInterfaceController.sharedInstance().presentChatForURL(urlComponents)
@@ -205,7 +198,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, PKPushRegistryDelegate {
         }
 
         // Store new Normal Push & PushKit tokens in Keychain
-        let keychain = UICKeyChainStore(service: bundleIdentifier, accessGroup: groupIdentifier)
+        let keychain = UICKeyChainStore(service: bundleIdentifier, accessGroup: nil)
         keychain.setString(normalPushToken, forKey: kNCNormalPushTokenKey)
         keychain.setString(pushKitToken, forKey: kNCPushKitTokenKey)
 

@@ -146,7 +146,7 @@ public extension Notification.Name {
     override private init() {
         super.init()
 
-        guard let path = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupIdentifier)?.appendingPathComponent(kTalkDatabaseFolder).path else {
+        guard let path = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first?.appendingPathComponent(kTalkDatabaseFolder).path else {
             return
         }
 

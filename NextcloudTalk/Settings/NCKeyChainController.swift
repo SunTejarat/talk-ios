@@ -22,7 +22,7 @@ class NCKeyChainController: NSObject {
         return shared
     }
 
-    private let keychain = UICKeyChainStore(service: bundleIdentifier, accessGroup: groupIdentifier)
+    private let keychain = UICKeyChainStore(service: bundleIdentifier, accessGroup: nil)
 
     func setToken(_ token: String, forAccountId accountId: String) {
         keychain.setString(token, forKey: "\(NCKeyChainController.tokenKey)-\(accountId)")
@@ -87,7 +87,7 @@ class NCKeyChainController: NSObject {
     }
 
     func removeAllItems() {
-        UICKeyChainStore.removeAllItems(forService: bundleIdentifier, accessGroup: groupIdentifier)
+        UICKeyChainStore.removeAllItems(forService: bundleIdentifier, accessGroup: nil)
     }
 
     private func sha512(_ string: String) -> String {

@@ -203,7 +203,7 @@ final class NCCertificate: NSObject {
     }
 
     private var certificatesDirectory: URL? {
-        guard let groupURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupIdentifier) else { return nil }
+        guard let groupURL = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first else { return nil }
 
         let directory = groupURL.appendingPathComponent(Self.certificatesFolder)
 

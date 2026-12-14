@@ -631,7 +631,6 @@ final class ChatBackgroundUploader: NSObject, URLSessionTaskDelegate {
         }
 
         let configuration = URLSessionConfiguration.background(withIdentifier: identifier)
-        configuration.sharedContainerIdentifier = groupIdentifier
         // Without it, an upload waiting for a network keeps the job alive for 7 days
         configuration.timeoutIntervalForResource = Self.uploadResourceTimeout
 
@@ -1127,13 +1126,13 @@ final class ChatBackgroundUploader: NSObject, URLSessionTaskDelegate {
     // MARK: - Storage
 
     private static var jobsDirectory: URL? {
-        return FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupIdentifier)?
+        return FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first?
             .appendingPathComponent("BackgroundUploads", isDirectory: true)
     }
 
     // Outside of the jobs directory, as everything in there is taken as a pending job
     private static var failedJobsDirectory: URL? {
-        return FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupIdentifier)?
+        return FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first?
             .appendingPathComponent("FailedBackgroundUploads", isDirectory: true)
     }
 
